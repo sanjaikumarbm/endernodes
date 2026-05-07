@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Server Plans</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    color: white;
+    background: no-repeat center center/cover;
+    transition: background 0.5s ease;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    z-index: -1;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 16px;
+    background: rgba(30, 41, 59, 0.8);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+}
+
+/* CPU BAR */
+.cpu-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 60px 30px 30px;
+}
+
+.cpu {
+    padding: 12px 20px;
+    background: #1e293b;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cpu.active {
+    background: linear-gradient(135deg,#6366f1,#3b82f6);
+}
+
+/* CARDS */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+.card {
+    background: var(--card-bg, rgba(15, 23, 42, 0.85));
+    width: 260px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--card-border, rgba(255,255,255,0.1));
+}
+
+.title {
+    font-size: 20px;
+    color: #38bdf8;
+}
+
+/* BUTTONS */
+.btn {
+    margin-top: 10px;
+    padding: 10px;
+    display: block;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.select-btn { background: #38bdf8; color: black; }
+.enquiry-btn { background: #22c55e; color: black; }
+</style>
+</head>
+
+<body>
+
+<a href="endernode.html" class="back-btn">⬅ Back to Dashboard</a>
+
+<div class="cpu-bar">
+    <div class="cpu active" onclick="loadPlans(this, 'Intel')">Intel</div>
+    <div class="cpu" onclick="loadPlans(this, 'AMD')">AMD</div>
+    <div class="cpu" onclick="loadPlans(this, 'Ryzen')">Ryzen</div>
+</div>
+
+<div class="container" id="plans"></div>
+
+<script>
+
+// wallpapers
+const wallpapers = {
+    Intel: "https://wallpapercave.com/wp/wp12859115.jpg",
+    AMD: "https://img.freepik.com/free-photo/creative-abstract-mixed-coral-color-painting-with-marble-effect-panorama_1258-96183.jpg",
+    Ryzen: "https://images.wallpapersden.com/image/download/assassins-s-creed-shadows-4k-gaming_bmdtZWmUmZqaraWkpJRobWllrWdmbm4.jpg"
+};
+
+// themes
+const themes = {
+    Intel: { bg:"rgba(15,23,42,0.85)", border:"rgba(56,189,248,0.5)" },
+    AMD: { bg:"rgba(60,0,0,0.85)", border:"rgba(239,68,68,0.7)" },
+    Ryzen: { bg:"rgba(0,0,0,0.9)", border:"rgba(220,38,38,0.8)" }
+};
+
+// discord
+const discordLink = "https://discord.gg/qgcD37jw";
+
+// 🔥 CPU BASED PLANS
+const plans = {
+Intel: [
+ {name:"Copper",ram:"2GB",price:{week:"₹49",month:"₹149",year:"₹1499"},plugins:"Basic",players:"10"},
+ {name:"Iron",ram:"4GB",price:{week:"₹79",month:"₹249",year:"₹2499"},plugins:"10-20",players:"20"},
+ {name:"Gold",ram:"6GB",price:{week:"₹119",month:"₹349",year:"₹3499"},plugins:"20-40",players:"40"},
+ {name:"Lapis",ram:"8GB",price:{week:"₹159",month:"₹449",year:"₹4499"},plugins:"40+",players:"60"},
+ {name:"Diamond",ram:"12GB",price:{week:"₹229",month:"₹649",year:"₹6499"},plugins:"60+",players:"100"},
+ {name:"Nether",ram:"16GB",price:{week:"₹299",month:"₹849",year:"₹8499"},plugins:"Unlimited",players:"150"}
+],
+
+AMD: [
+ {name:"Copper",ram:"2GB",price:{week:"₹59",month:"₹179",year:"₹1799"},plugins:"Better CPU",players:"15"},
+ {name:"Iron",ram:"4GB",price:{week:"₹99",month:"₹299",year:"₹2999"},plugins:"20+",players:"30"},
+ {name:"Gold",ram:"6GB",price:{week:"₹139",month:"₹399",year:"₹3999"},plugins:"40+",players:"50"},
+ {name:"Lapis",ram:"8GB",price:{week:"₹179",month:"₹499",year:"₹4999"},plugins:"60+",players:"80"},
+ {name:"Diamond",ram:"12GB",price:{week:"₹259",month:"₹699",year:"₹6999"},plugins:"80+",players:"120"},
+ {name:"Nether",ram:"16GB",price:{week:"₹349",month:"₹999",year:"₹9999"},plugins:"Unlimited",players:"200"}
+],
+
+Ryzen: [
+ {name:"Copper",ram:"2GB",price:{week:"₹69",month:"₹199",year:"₹1999"},plugins:"High Speed",players:"20"},
+ {name:"Iron",ram:"4GB",price:{week:"₹109",month:"₹329",year:"₹3299"},plugins:"30+",players:"40"},
+ {name:"Gold",ram:"6GB",price:{week:"₹149",month:"₹449",year:"₹4499"},plugins:"60+",players:"70"},
+ {name:"Lapis",ram:"8GB",price:{week:"₹199",month:"₹599",year:"₹5999"},plugins:"100+",players:"100"},
+ {name:"Diamond",ram:"12GB",price:{week:"₹289",month:"₹799",year:"₹7999"},plugins:"Unlimited",players:"150"},
+ {name:"Nether",ram:"16GB",price:{week:"₹399",month:"₹1199",year:"₹11999"},plugins:"Extreme",players:"300"}
+]
+};
+
+// 🚀 load
+function loadPlans(el, cpu) {
+
+    document.body.style.background = `url('${wallpapers[cpu]}') center/cover`;
+    document.documentElement.style.setProperty('--card-bg', themes[cpu].bg);
+    document.documentElement.style.setProperty('--card-border', themes[cpu].border);
+
+    document.querySelectorAll(".cpu").forEach(c=>c.classList.remove("active"));
+    el.classList.add("active");
+
+    let container=document.getElementById("plans");
+    container.innerHTML="";
+
+    plans[cpu].forEach(plan=>{
+        container.innerHTML+=`
+        <div class="card">
+            <div class="title">${plan.name}</div>
+            <p>${plan.ram} RAM</p>
+            <p>Plugins: ${plan.plugins}</p>
+            <p>Players: ${plan.players}</p>
+
+            <p>💰 ${plan.price.week}</p>
+            <p>📅 ${plan.price.month}</p>
+            <p>🏆 ${plan.price.year}</p>
+
+            <a href="${discordLink}" target="_blank" class="btn select-btn">Select</a>
+            <a href="${discordLink}" target="_blank" class="btn enquiry-btn">Enquiry</a>
+        </div>`;
+    });
+}
+
+// default
+loadPlans(document.querySelector(".cpu.active"), "Intel");
+
+</script>
+
+</body>
+</html>

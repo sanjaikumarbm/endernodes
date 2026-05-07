@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ender Nodes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: url('https://wallpapercave.com/wp/wp12859115.jpg') no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+
+header {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+header h1 {
+    font-size: 55px;
+    color: #38bdf8;
+}
+
+/* 🔥 DISCORD BUTTON */
+.discord-btn {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    background: linear-gradient(135deg, #5865F2, #4752C4);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(88,101,242,0.6);
+    transition: 0.3s;
+    backdrop-filter: blur(6px);
+}
+
+.discord-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(88,101,242,0.9);
+}
+
+/* LIVE BOX */
+#serverStatus {
+    position:absolute;
+    top:20px;
+    right:30px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(0,255,0,0.4);
+    padding: 10px 18px;
+    border-radius: 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(0,255,0,0.3);
+}
+
+#dot {
+    width:10px;
+    height:10px;
+    background:lime;
+    border-radius:50%;
+    box-shadow:0 0 12px lime;
+}
+
+.liveText small {
+    color:#aaa;
+    font-size:12px;
+}
+
+.liveText strong {
+    font-size:18px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #38bdf8;
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+/* FEATURES */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(30,41,59,0.9);
+    padding: 20px;
+    border-radius: 12px;
+    width: 260px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* PROCESS */
+.process {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.step {
+    background: #1e293b;
+    padding: 15px 25px;
+    border-radius: 10px;
+}
+
+.arrow {
+    font-size: 25px;
+}
+/* CONTAINER */
+.yt-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* CARD SIDE-BY-SIDE */
+.yt-card {
+    display: flex;              /* 🔥 SIDE BY SIDE */
+    align-items: center;
+    gap: 20px;
+
+    background: rgba(30,41,59,0.95);
+    padding: 20px;
+    border-radius: 16px;
+    width: 420px;
+
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.yt-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 35px rgba(255,0,0,0.4);
+}
+
+/* IMAGE */
+.yt-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid #ff0000;
+}
+
+/* TEXT */
+.yt-text {
+    text-align: left;
+}
+.review {
+    background: rgba(30,41,59,0.95);
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 16px;
+    width: 320px;
+
+    display: flex;
+    flex-direction: column;   /* 🔥 THIS MAKES IT CENTER */
+    align-items: center;
+    text-align: center;
+
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.review:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(56,189,248,0.3);
+}
+
+.review img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+    border: 3px solid #38bdf8;
+}
+
+.review strong {
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+
+/* FOOTER */
+footer {
+    background: rgba(0,0,0,0.8);
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <!-- 🔥 JOIN DISCORD -->
+    <a href="https://discord.gg/qgcD37jw" target="_blank" class="discord-btn">
+        Join Discord
+    </a>
+
+    <!-- LIVE COUNT -->
+    <div id="serverStatus">
+        <div id="dot"></div>
+        <div class="liveText">
+            <small>Live Count</small><br>
+            <strong>+10</strong>
+        </div>
+    </div>
+
+    <h1>Ender Nodes</h1>
+
+    <p>
+        Ender Nodes delivers high-performance Minecraft server hosting built for speed, stability, and reliability.
+    </p>
+
+    <a href="enquri.html" class="btn">Enquiry</a>
+
+</header>
+
+<section>
+    <h2>Why Ender Nodes?</h2>
+    <div class="features">
+        <div class="card">
+            <h3>⚡ 24/7 Online</h3>
+            <p>Servers run continuously with zero downtime.</p>
+        </div>
+        <div class="card">
+            <h3>👨‍💻 Expert Developers</h3>
+            <p>Optimized servers for best performance.</p>
+        </div>
+        <div class="card">
+            <h3>🛠 24/7 Support</h3>
+            <p>Instant help whenever needed.</p>
+        </div>
+        <div class="card">
+            <h3>🔥 High-End Servers</h3>
+            <p>Lag-free gaming experience.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Our Process</h2>
+    <div class="process">
+        <div class="step">Enquiry</div>
+        <div class="arrow">➡</div>
+        <div class="step">Development</div>
+        <div class="arrow">➡</div>
+        <div class="step">Handling</div>
+    </div>
+</section>
+<section>
+    <h2>Our YouTube Channels</h2>
+
+    <div class="yt-container">
+
+        <!-- Channel 1 -->
+        <div class="yt-card">
+            <img src="YOUR_IMAGE_LINK_1" class="yt-img">
+
+            <div class="yt-text">
+                <h3>🎮 Casmo Tamil PlayZ</h3>
+                <p>Watch Minecraft content, tutorials, and server showcases.</p>
+
+                <a href="https://www.youtube.com/@CasmoTamil_01" target="_blank" class="btn">
+                    Visit Channel
+                </a>
+            </div>
+        </div>
+
+        <!-- Channel 2 -->
+        <div class="yt-card">
+            <img src="https://yt3.googleusercontent.com/8PM-IWW17_7jmSdG6FPgFjHPP3PIm2hC2zxkplvHknRCLB22imOUJsxXWezAD3xCmv61JzSN=s160-c-k-c0x00ffffff-no-rj" class="yt-img">
+
+            <div class="yt-text">
+                <h3>🔥 AJ XD OFFX</h3>
+                <p>Gaming content, edits, and entertaining videos.</p>
+
+                <a href="https://www.youtube.com/@aj_xd_offx" target="_blank" class="btn">
+                    Visit Channel
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="review-section">
+    <h2 class="review-title">User Reviews</h2>
+
+    <div class="review">
+        <img src="darksole.png">
+        <strong>Dark Soul</strong>
+        <p>Reliable server performance with consistent uptime.</p>
+    </div>
+
+    <div class="review">
+        <img src="https://yt3.googleusercontent.com/DeCKDtJTGvtS-8rO--qd6ERfDVGmkGjPh2kVueOLfNyvDL38cBzJ-DEgTP76vCHavLpR5i-cxDg=s160-c-k-c0x00ffffff-no-rj">
+        <strong>bmsk playZ</strong>
+        <p>Excellent service with smooth setup.</p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Ender Nodes | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
